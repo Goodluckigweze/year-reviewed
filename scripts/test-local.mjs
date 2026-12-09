@@ -92,6 +92,30 @@ try {
   check("page loads with status 200", page.status === 200);
   check("page carries the app name", page.text.includes("Year, Reviewed"));
 
+  // 1b. Demo banner wiring. The harness speaks HTTP only and cannot
+  //     click through the page, so these checks pin the two halves of
+  //     the banner contract that a browser would rely on: the banner
+  //     starts hidden in the markup, the script toggles it from the
+  //     current book, and the stylesheet keeps the hidden attribute
+  //     authoritative over the banner's flex display rule (the flex
+  //     rule on its own kept the banner on screen after returning to
+  //     the visitor's own book, which is the bug these checks guard).
+  check(
+    "demo banner starts hidden in the page",
+    page.text.includes('id="bookBanner" class="book-banner" hidden'),
+  );
+  const appJs = await call("GET", "/app.js");
+  check(
+    "app script loads and drives the banner from the current book",
+    appJs.status === 200 && appJs.text.includes("bookBanner.hidden"),
+  );
+  const css = await call("GET", "/styles.css");
+  check(
+    "stylesheet keeps the hidden attribute authoritative",
+    css.status === 200 &&
+      /\[hidden\]\s*\{[^}]*display:\s*none\s*!important/.test(css.text),
+  );
+
   // 2. A fresh book is empty.
   const fresh = await call("GET", "/api/entries?book=e2e-fresh");
   check("fresh book has no entries", fresh.status === 200 && fresh.data.entries.length === 0);
