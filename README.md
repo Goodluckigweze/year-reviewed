@@ -7,6 +7,32 @@ app counts everything up and writes a polished review: headline figures, a
 written narrative, three highlight moments, one honest lesson, and a
 shareable summary card.
 
+## Using the app
+
+No account is needed. Open the live site and everything happens on one
+page.
+
+1. **Start with the demo year, or your own.** Click "Load the demo year"
+   to fill the page with a ready made year of eighteen entries, grouped by
+   month from January to December. To build your own instead, use the
+   entry form: pick a month, pick a theme (work, money, health, people,
+   learning, wins, hard parts), write a line or two about what happened,
+   and save. The entry appears under its month straight away.
+2. **Add or remove entries freely.** Every entry has a Remove button.
+   Your entries are stored under a private book id held in your browser,
+   so they are still there when you come back in the same browser.
+3. **Write the review.** Click "Write my review". The app first counts
+   your entries in code (totals, busiest month, longest streak, biggest
+   theme), then writes the review from those figures: a headline, the
+   story of the year in two short parts, the headline figures and theme
+   bars, three highlight moments drawn from your entries, and one honest
+   lesson.
+4. **Share it.** The green summary card at the bottom condenses the year
+   into a few lines. Click "Copy the summary" and paste it anywhere.
+5. **Start over whenever you like.** "Back to my year" returns to the
+   entries. Clearing your browser storage clears your book; the demo year
+   is always one click away.
+
 ## The two Netlify primitives are the product
 
 Both primitives the track asks for are load-bearing, not decorative:
